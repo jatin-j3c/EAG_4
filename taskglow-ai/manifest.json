@@ -1,0 +1,41 @@
+{
+  "manifest_version": 3,
+  "name": "Taskglow",
+  "version": "2.1.0",
+  "description": "Task manager and screen saver for Chrome with AI quick add (Gemini or Ollama), streaming replies and schema-validated JSON.",
+  "permissions": [
+    "alarms",
+    "idle",
+    "notifications",
+    "sidePanel",
+    "storage"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_title": "Taskglow",
+    "default_icon": {
+      "16": "icon16.png",
+      "32": "icon32.png",
+      "48": "icon48.png"
+    }
+  },
+  "minimum_chrome_version": "114",
+  "side_panel": {
+    "default_path": "sidepanel.html"
+  },
+  "icons": {
+    "16": "icon16.png",
+    "32": "icon32.png",
+    "48": "icon48.png",
+    "128": "icon128.png"
+  },
+  "host_permissions": [
+    "https://generativelanguage.googleapis.com/*",
+    "http://localhost:11434/*",
+    "http://127.0.0.1:11434/*",
+    "http://127.0.0.1:8787/*",
+    "http://localhost:8787/*"
+  ]
+}

@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Taskglow benchmark</title>
+  <link rel="stylesheet" href="ui.css">
+</head>
+<body data-mode="tab" class="bench">
+  <header><h1>Taskglow benchmark</h1></header>
+  <p class="muted">Runs the baseline task set (<span id="caseCount">15</span> plain-English requests with exact expected answers) on two models and builds the results table. The API key and Ollama URL come from <b>AI settings</b> in the side panel.</p>
+
+  <form id="benchForm">
+    <div class="bench-models">
+      <fieldset>
+        <legend>Model A</legend>
+        <select id="aProvider"><option value="gemini">Gemini</option><option value="ollama">Ollama</option></select>
+        <input id="aModel" type="text" list="aList" autocomplete="off"><datalist id="aList"></datalist>
+      </fieldset>
+      <fieldset>
+        <legend>Model B</legend>
+        <select id="bProvider"><option value="gemini">Gemini</option><option value="ollama">Ollama</option></select>
+        <input id="bModel" type="text" list="bList" autocomplete="off"><datalist id="bList"></datalist>
+      </fieldset>
+    </div>
+    <div class="settings">
+      <label class="inline"><input id="native" type="checkbox" checked> Enforce the JSON schema in the API</label>
+      <label class="inline"><input id="retry" type="checkbox" checked> Retry once on invalid reply</label>
+      <label class="inline">Pause between requests <input id="pace" type="number" min="0" max="60" step="0.5" value="4"> s</label>
+      <label class="inline">Cases <input id="limit" type="number" min="1" max="50" value="15"></label>
+    </div>
+    <div class="row bench-actions">
+      <button id="run" type="submit" class="primary">Run benchmark</button>
+      <button id="stop" type="button" hidden>Stop</button>
+    </div>
+  </form>
+
+  <progress id="progress" value="0" max="1" hidden></progress>
+  <p id="status" class="ai-status"></p>
+
+  <section id="results" hidden>
+    <h2>Results</h2>
+    <div class="table-wrap"><table id="summary"></table></div>
+    <p id="footnote" class="muted small"></p>
+    <div class="row bench-actions">
+      <button id="copyMd" type="button">Copy markdown table</button>
+      <button id="dlMd" type="button">Download results.md</button>
+      <button id="dlJson" type="button">Download results.json</button>
+      <button id="dlCsv" type="button">Download cases.csv</button>
+    </div>
+    <h2>Every case</h2>
+    <div class="table-wrap"><table id="cases"></table></div>
+  </section>
+
+  <script src="llm.js"></script>
+  <script src="ai-config.js"></script>
+  <script src="benchmark.js"></script>
+</body>
+</html>
