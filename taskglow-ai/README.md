@@ -7,8 +7,8 @@ side panel, as a screen saver, as icon badge counts and as start / overdue notif
 streams back a JSON object, the extension validates it against a schema (retrying once with the error message if
 needed) and fills the task form for you to confirm.
 
-> Demo video: https://youtu.be/CCw8Hz1G3M4
-> Benchmark results: \[docs/RESULTS.md](docs/RESULTS.md)
+> Demo video: https://www.youtube.com/watch?v=sMHcYzELmxY
+> Benchmark results: https://github.com/jatin-j3c/EAG\_4/blob/main/taskglow-ai/docs/RESULTS.md
 
 ## Install
 
@@ -23,15 +23,15 @@ The key is stored only in this browser (`chrome.storage.local`, unencrypted) and
 `generativelanguage.googleapis.com`, in the `x-goog-api-key` header (never in a URL). It is not in this repository.
 
 **Gemini with the key in a file on your computer (recommended)** - the key is never typed into the extension.
-Put it in `%USERPROFILE%\\.taskglow\\.env` (outside this repository) as `GEMINI\_API\_KEY=...`, run `node proxy/proxy.js`
-(or `proxy\\start-proxy.bat`), then in AI settings set **Key source = Local proxy** and press **Test proxy**.
+Put it in `%USERPROFILE%\\\\\\\\.taskglow\\\\\\\\.env` (outside this repository) as `GEMINI\\\\\\\_API\\\\\\\_KEY=...`, run `node proxy/proxy.js`
+(or `proxy\\\\\\\\start-proxy.bat`), then in AI settings set **Key source = Local proxy** and press **Test proxy**.
 The proxy reads the file on every request, adds the key server-side, forwards only the two Gemini generate endpoints,
 and refuses any caller that is not a Chrome extension. Details: [proxy/README.md](proxy/README.md).
 
 **Ollama (local, no key)** - install Ollama, `ollama pull llama3.2`, then start it so that it accepts the extension:
 
 ```
-OLLAMA\_ORIGINS=chrome-extension://\* ollama serve
+OLLAMA\\\\\\\_ORIGINS=chrome-extension://\\\\\\\* ollama serve
 ```
 
 In AI settings choose *Ollama* and the model name.
@@ -51,7 +51,7 @@ plain English ──► model (streaming) ──► parse JSON ──► JSON-sc
   { "title": "string, 1-120 chars", "start": "YYYY-MM-DDTHH:mm", "end": "YYYY-MM-DDTHH:mm", "priority": "high | medium | low" }
   ```
 
-  all four required, no extra keys. The API is asked to enforce it (`responseJsonSchema` for Gemini, `format` for Ollama), and **every reply is validated again locally** because nothing the model returns is trusted.
+all four required, no extra keys. The API is asked to enforce it (`responseJsonSchema` for Gemini, `format` for Ollama), and **every reply is validated again locally** because nothing the model returns is trusted.
 
 * **Validation** - own small validator (no `eval`, so it works under Manifest V3): type, enum, required, extra keys, length, pattern; then rules a schema cannot express (real calendar date, `end` later than `start`).
 * **Retry once** - if a reply is not valid JSON, fails the schema, or fails the sanity check, the extension sends the model its own reply plus a list of the errors and asks for a corrected JSON object. If the second reply is also invalid the user sees the errors and the form is left untouched.
@@ -99,7 +99,7 @@ node tests/ui.test.js             # side panel + benchmark page in headless Chro
 |`benchmark.html`, `benchmark.js`, `benchmark/tasks.json`|benchmark runner, scoring and task set|
 |`background.js`|service worker: badge, icon, notifications, screen saver trigger (no polling, no AI calls)|
 |`sidepanel.html`, `tasks.html`, `manager.js`, `common.js`|task manager UI|
-|`screensaver.\*`|screen saver|
+|`screensaver.\\\\\\\*`|screen saver|
 
 ## Performance and privacy
 
