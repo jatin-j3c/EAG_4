@@ -51,13 +51,14 @@
       const s = m.summary;
       return `| ${m.provider === 'ollama' ? 'ollama/' : ''}${m.model} | ${pct(s.success, s.n)} | ${pct(s.validFirst, s.n)} | ${pct(s.validFinal, s.n)} | ${sec(s.medianLatencyMs)} | ${sec(s.medianTtftMs)} | ${usd(s.costPer100, m.provider)} |`;
     });
+    const timeouts = run.models.reduce((a, m) => a + m.records.reduce((b, r) => b + (r.timeouts || 0), 0), 0);
     return [
       '| Model | Success | Valid JSON (1st try) | Valid JSON (after retry) | Median latency | Median time to first token | Est. cost / 100 requests |',
       '|---|---|---|---|---|---|---|',
       ...rows,
       '',
       `Run on ${run.date} · ${run.models[0].summary.n} cases · schema enforced by API: ${run.options.native ? 'yes' : 'no'} · retry once: ${run.options.retry ? 'yes' : 'no'} · reference time ${run.now.replace('T', ' ')}.`,
-      'Success = reply is schema-valid AND title keyword, priority, start and end all match the expected answer. Latency = total wall time per request including a retry. Cost = tokens x paid-tier price (the free tier bills $0).'
+      'Success = reply is schema-valid AND title keyword, priority, start and end all match the expected answer. Latency = total wall time per request including a retry. Cost = tokens x paid-tier price (the free tier bills $0).' + (timeouts ? ` Requests that timed out: ${timeouts} (not counted in latency).` : '')
     ].join('\n');
   }
 
@@ -96,6 +97,26 @@
     $(slot + 'List').replaceChildren(...AIConfig.MODELS[provider].map((m) => Object.assign(document.createElement('option'), { value: m })));
   }
 
+  // A request that never answers would block the whole run, so each try has a time limit.
+  const TIMEOUT_MS = { gemini: 60000, ollama: 300000 };
+  async function runWithTimeout(cfg, text, opts) {
+    const limit = TIMEOUT_MS[cfg.provider] || 60000;
+    const own = new AbortController();
+    const stop = () => own.abort();
+    let timedOut = false;
+    const t = setTimeout(() => { timedOut = true; own.abort(); }, limit);
+    controller.signal.addEventListener('abort', stop, { once: true });
+    try {
+      return await LLM.runTask(cfg, text, { ...opts, signal: own.signal });
+    } catch (e) {
+      if (timedOut && !controller.signal.aborted) throw Object.assign(new Error(`No complete reply within ${limit / 1000} s`), { name: 'TimeoutError' });
+      throw e;
+    } finally {
+      clearTimeout(t);
+      controller.signal.removeEventListener('abort', stop);
+    }
+  }
+
   async function runModel(slot, cfg, opts, onStep) {
     const records = [];
     const cases = TASKS.cases.slice(0, opts.limit);
@@ -104,9 +125,10 @@
       onStep(`${slot}: ${cfg.model} · case ${i + 1}/${cases.length} · ${c.id}`);
       let res = null;
       let error = null;
+      let timeouts = 0;
       for (let tries = 0; tries < 4; tries++) {
         try {
-          res = await LLM.runTask(cfg, c.text, { now: TASKS.now, retry: opts.retry, signal: controller.signal });
+          res = await runWithTimeout(cfg, c.text, { now: TASKS.now, retry: opts.retry });
           break;
         } catch (e) {
           if (e.name === 'AbortError') throw e;
@@ -114,6 +136,10 @@
             const wait = Math.min(e.retryAfterMs || 15000, 65000) + 500;
             onStep(`${slot}: rate limit reached, waiting ${Math.round(wait / 1000)} s then retrying this case (waiting time is not counted in latency)…`);
             await sleep(wait, controller.signal);
+            continue;
+          }
+          if (e.name === 'TimeoutError' && ++timeouts < 2) {
+            onStep(`${slot}: no reply for case ${i + 1}, trying it once more…`);
             continue;
           }
           error = e.message;
@@ -130,6 +156,7 @@
         latencyMs: res ? res.latencyMs : null, ttftMs: res ? res.ttftMs : null,
         usage: res ? res.usage : null, cost: res ? res.cost : null,
         fails: res && !res.ok ? res.errors : fails,
+        timeouts,
         error
       });
       $('progress').value += 1;

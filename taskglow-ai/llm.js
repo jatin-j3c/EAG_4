@@ -21,6 +21,7 @@
   /* USD per 1M tokens at paid-tier prices (https://ai.google.dev/gemini-api/docs/pricing).
    * The free tier bills $0; this table gives the equivalent paid cost. Edit when prices change. */
   const PRICES = {
+    'gemini-3.5-flash-lite': { in: 0.3, out: 2.5 },
     'gemini-3.5-flash': { in: 1.5, out: 9.0 },
     'gemini-3-flash-preview': { in: 0.5, out: 3.0 },
     'gemini-2.5-flash': { in: 0.3, out: 2.5 },

@@ -1,0 +1,994 @@
+{
+  "date": "2026-12-22",
+  "now": "2026-12-21T10:20",
+  "options": {
+    "native": true,
+    "retry": true,
+    "pace": 10,
+    "limit": 15
+  },
+  "models": [
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "records": [
+        {
+          "id": "01-simple-tomorrow",
+          "text": "Call the dentist tomorrow at 3pm",
+          "expected": {
+            "keywords": [
+              "dentist"
+            ],
+            "priority": "medium",
+            "start": "2026-12-22T15:00",
+            "end": "2026-12-22T16:00"
+          },
+          "value": null,
+          "success": false,
+          "validFirst": false,
+          "validFinal": false,
+          "retried": false,
+          "latencyMs": null,
+          "ttftMs": null,
+          "usage": null,
+          "cost": null,
+          "fails": [],
+          "timeouts": 0,
+          "error": "gemini error 503: This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later."
+        },
+        {
+          "id": "02-range-urgent",
+          "text": "Submit the tax report on Friday from 5 pm to 6 pm, urgent",
+          "expected": {
+            "keywords": [
+              "tax"
+            ],
+            "priority": "high",
+            "start": "2026-12-25T17:00",
+            "end": "2026-12-25T18:00"
+          },
+          "value": {
+            "title": "Submit the tax report",
+            "start": "2026-12-25T17:00",
+            "end": "2026-12-25T18:00",
+            "priority": "high"
+          },
+          "success": true,
+          "validFirst": true,
+          "validFinal": true,
+          "retried": false,
+          "latencyMs": 1524.7999999970198,
+          "ttftMs": 1415.5,
+          "usage": {
+            "in": 407,
+            "out": 68
+          },
+          "cost": 0.0002921,
+          "fails": [],
+          "timeouts": 0,
+          "error": null
+        },
+        {
+          "id": "03-today",
+          "text": "Buy groceries today at 6pm",
+          "expected": {
+            "keywords": [
+              "groceries"
+            ],
+            "priority": "medium",
+            "start": "2026-12-21T18:00",
+            "end": "2026-12-21T19:00"
+          },
+          "value": {
+            "title": "Buy groceries",
+            "start": "2026-12-21T18:00",
+            "end": "2026-12-21T19:00",
+            "priority": "medium"
+          },
+          "success": true,
+          "validFirst": true,
+          "validFinal": true,
+          "retried": false,
+          "latencyMs": 10155.79999999702,
+          "ttftMs": 10071.60000000894,
+          "usage": {
+            "in": 398,
+            "out": 66
+          },
+          "cost": 0.0002844,
+          "fails": [],
+          "timeouts": 0,
+          "error": null
+        },
+        {
+          "id": "04-short-range",
+          "text": "Team standup tomorrow 9:30 to 9:45",
+          "expected": {
+            "keywords": [
+              "standup"
+            ],
+            "priority": "medium",
+            "start": "2026-12-22T09:30",
+            "end": "2026-12-22T09:45"
+          },
+          "value": {
+            "title": "Team standup",
+            "start": "2026-12-22T09:30",
+            "end": "2026-12-22T09:45",
+            "priority": "medium"
+          },
+          "success": true,
+          "validFirst": true,
+          "validFinal": true,
+          "retried": false,
+          "latencyMs": 1240.300000011921,
+          "ttftMs": 1112.9000000059605,
+          "usage": {
+            "in": 406,
+            "out": 67
+          },
+          "cost": 0.0002893,
+          "fails": [],
+          "timeouts": 0,
+          "error": null
+        },
+        {
+          "id": "05-part-of-day-low",
+          "text": "Whenever possible, clean the garage on Saturday morning",
+          "expected": {
+            "keywords": [
+              "garage"
+            ],
+            "priority": "low",
+            "start": "2026-12-26T09:00",
+            "end": "2026-12-26T10:00"
+          },
+          "value": {
+            "title": "Clean the garage",
+            "start": "2026-12-26T09:00",
+            "end": "2026-12-26T10:00",
+            "priority": "low"
+          },
+          "success": true,
+          "validFirst": true,
+          "validFinal": true,
+          "retried": false,
+          "latencyMs": 6124.300000011921,
+          "ttftMs": 6124.20000000298,
+          "usage": {
+            "in": 400,
+            "out": 67
+          },
+          "cost": 0.0002875,
+          "fails": [],
+          "timeouts": 0,
+          "error": null
+        },
+        {
+          "id": "06-duration-asap",
+          "text": "ASAP: fix the production bug today for 2 hours starting 11am",
+          "expected": {
+            "keywords": [
+              "bug"
+            ],
+            "priority": "high",
+            "start": "2026-12-21T11:00",
+            "end": "2026-12-21T13:00"
+          },
+          "value": {
+            "title": "Fix the production bug",
+            "start": "2026-12-21T11:00",
+            "end": "2026-12-21T13:00",
+            "priority": "high"
+          },
+          "success": true,
+          "validFirst": true,
+          "validFinal": true,
+          "retried": false,
+          "latencyMs": 7016.5999999940395,
+          "ttftMs": 6853.5999999940395,
+          "usage": {
+            "in": 408,
+            "out": 68
+          },
+          "cost": 0.00029239999999999995,
+          "fails": [],
+          "timeouts": 0,
+          "error": null
+        },
+        {
+          "id": "07-no-time",
+          "text": "Read a book",
+          "expected": {
+            "keywords": [
+              "book"
+            ],
+            "priority": "medium",
+            "start": "2026-12-21T11:00",
+            "end": "2026-12-21T12:00"
+          },
+          "value": {
+            "title": "Read a book",
+            "start": "2026-12-21T11:00",
+            "end": "2026-12-21T12:00",
+            "priority": "medium"
+          },
+          "success": true,
+          "validFirst": true,
+          "validFinal": true,
+          "retried": false,
+          "latencyMs": 6404.9000000059605,
+          "ttftMs": 6269.5999999940395,
+          "usage": {
+            "in": 394,
+            "out": 67
+          },
+          "cost": 0.0002857,
+          "fails": [],
+          "timeouts": 0,
+          "error": null
+        },
+        {
+          "id": "08-next-weekday-duration",
+          "text": "Meeting with Priya next Monday at 11am for 90 minutes",
+          "expected": {
+            "keywords": [
+              "priya"
+            ],
+            "priority": "medium",
+            "start": "2026-12-28T11:00",
+            "end": "2026-12-28T12:30"
+          },
+          "value": {
+            "title": "Meeting with Priya",
+            "start": "2026-12-28T11:00",
+            "end": "2026-12-28T12:30",
+            "priority": "medium"
+          },
+          "success": true,
+          "validFirst": true,
+          "validFinal": true,
+          "retried": false,
+          "latencyMs": 4437.899999991059,
+          "ttftMs": 4256.29999999702,
+          "usage": {
+            "in": 406,
+            "out": 67
+          },
+          "cost": 0.0002893,
+          "fails": [],
+          "timeouts": 0,
+          "error": null
+        },
+        {
+          "id": "09-date-no-time",
+          "text": "Pay the electricity bill on 30 December, important",
+          "expected": {
+            "keywords": [
+              "electricity"
+            ],
+            "priority": "high",
+            "start": "2026-12-30T09:00",
+            "end": "2026-12-30T10:00"
+          },
+          "value": {
+            "title": "Pay the electricity bill",
+            "start": "2026-12-30T09:00",
+            "end": "2026-12-30T10:00",
+            "priority": "high"
+          },
+          "success": true,
+          "validFirst": true,
+          "validFinal": true,
+          "retried": false,
+          "latencyMs": 2098.9000000059605,
+          "ttftMs": 1730.1000000089407,
+          "usage": {
+            "in": 402,
+            "out": 68
+          },
+          "cost": 0.0002906,
+          "fails": [],
+          "timeouts": 0,
+          "error": null
+        },
+        {
+          "id": "10-evening",
+          "text": "Gym at 7 in the evening tomorrow",
+          "expected": {
+            "keywords": [
+              "gym"
+            ],
+            "priority": "medium",
+            "start": "2026-12-22T19:00",
+            "end": "2026-12-22T20:00"
+          },
+          "value": {
+            "title": "Gym",
+            "start": "2026-12-22T19:00",
+            "end": "2026-12-22T20:00",
+            "priority": "medium"
+          },
+          "success": true,
+          "validFirst": true,
+          "validFinal": true,
+          "retried": false,
+          "latencyMs": 2192.7999999970198,
+          "ttftMs": 1923.7999999970198,
+          "usage": {
+            "in": 399,
+            "out": 65
+          },
+          "cost": 0.0002822,
+          "fails": [],
+          "timeouts": 0,
+          "error": null
+        },
+        {
+          "id": "11-weekday-afternoon",
+          "text": "Prepare board review slides on Thursday afternoon, high priority",
+          "expected": {
+            "keywords": [
+              "slides"
+            ],
+            "priority": "high",
+            "start": "2026-12-24T14:00",
+            "end": "2026-12-24T15:00"
+          },
+          "value": {
+            "title": "Prepare board review slides",
+            "start": "2026-12-24T14:00",
+            "end": "2026-12-24T15:00",
+            "priority": "high"
+          },
+          "success": true,
+          "validFirst": true,
+          "validFinal": true,
+          "retried": false,
+          "latencyMs": 4201.0999999940395,
+          "ttftMs": 4083.5999999940395,
+          "usage": {
+            "in": 401,
+            "out": 68
+          },
+          "cost": 0.0002903,
+          "fails": [],
+          "timeouts": 0,
+          "error": null
+        },
+        {
+          "id": "12-day-after-tomorrow",
+          "text": "Lunch with mom the day after tomorrow at 1pm, not important",
+          "expected": {
+            "keywords": [
+              "lunch"
+            ],
+            "priority": "low",
+            "start": "2026-12-23T13:00",
+            "end": "2026-12-23T14:00"
+          },
+          "value": null,
+          "success": false,
+          "validFirst": false,
+          "validFinal": false,
+          "retried": false,
+          "latencyMs": null,
+          "ttftMs": null,
+          "usage": null,
+          "cost": null,
+          "fails": [],
+          "timeouts": 0,
+          "error": "gemini error: This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later."
+        },
+        {
+          "id": "13-crosses-midnight",
+          "text": "Night shift handover today from 11pm to 1am",
+          "expected": {
+            "keywords": [
+              "handover"
+            ],
+            "priority": "medium",
+            "start": "2026-12-21T23:00",
+            "end": "2026-12-22T01:00"
+          },
+          "value": {
+            "title": "Night shift handover",
+            "start": "2026-12-21T23:00",
+            "end": "2026-12-22T01:00",
+            "priority": "medium"
+          },
+          "success": true,
+          "validFirst": true,
+          "validFinal": true,
+          "retried": false,
+          "latencyMs": 2095.6000000089407,
+          "ttftMs": 2029.5,
+          "usage": {
+            "in": 404,
+            "out": 67
+          },
+          "cost": 0.00028869999999999997,
+          "fails": [],
+          "timeouts": 0,
+          "error": null
+        },
+        {
+          "id": "14-explicit-iso",
+          "text": "Water the plants on 2026-12-27 at 08:15",
+          "expected": {
+            "keywords": [
+              "plants"
+            ],
+            "priority": "medium",
+            "start": "2026-12-27T08:15",
+            "end": "2026-12-27T09:15"
+          },
+          "value": {
+            "title": "Water the plants",
+            "start": "2026-12-27T08:15",
+            "end": "2026-12-27T09:15",
+            "priority": "medium"
+          },
+          "success": true,
+          "validFirst": true,
+          "validFinal": true,
+          "retried": false,
+          "latencyMs": 4794,
+          "ttftMs": 4639.29999999702,
+          "usage": {
+            "in": 413,
+            "out": 67
+          },
+          "cost": 0.0002914,
+          "fails": [],
+          "timeouts": 0,
+          "error": null
+        },
+        {
+          "id": "15-relative-minutes",
+          "text": "Call mom in 30 minutes",
+          "expected": {
+            "keywords": [
+              "mom"
+            ],
+            "priority": "medium",
+            "start": "2026-12-21T10:50",
+            "end": "2026-12-21T11:50"
+          },
+          "value": {
+            "title": "Call mom",
+            "start": "2026-12-21T10:50",
+            "end": "2026-12-21T11:50",
+            "priority": "medium"
+          },
+          "success": true,
+          "validFirst": true,
+          "validFinal": true,
+          "retried": false,
+          "latencyMs": 6798.29999999702,
+          "ttftMs": 6663.5999999940395,
+          "usage": {
+            "in": 398,
+            "out": 66
+          },
+          "cost": 0.0002844,
+          "fails": [],
+          "timeouts": 0,
+          "error": null
+        }
+      ],
+      "summary": {
+        "n": 15,
+        "success": 13,
+        "validFirst": 13,
+        "validFinal": 13,
+        "retried": 0,
+        "errors": 2,
+        "medianLatencyMs": 4437.899999991059,
+        "medianTtftMs": 4256.29999999702,
+        "tokensIn": 5236,
+        "tokensOut": 871,
+        "costPer100": 0.028833076923076913
+      }
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.1-flash-lite",
+      "records": [
+        {
+          "id": "01-simple-tomorrow",
+          "text": "Call the dentist tomorrow at 3pm",
+          "expected": {
+            "keywords": [
+              "dentist"
+            ],
+            "priority": "medium",
+            "start": "2026-12-22T15:00",
+            "end": "2026-12-22T16:00"
+          },
+          "value": {
+            "title": "Call the dentist",
+            "start": "2026-12-22T15:00",
+            "end": "2026-12-22T16:00",
+            "priority": "medium"
+          },
+          "success": true,
+          "validFirst": true,
+          "validFinal": true,
+          "retried": false,
+          "latencyMs": 2280.5999999940395,
+          "ttftMs": 2177.5999999940395,
+          "usage": {
+            "in": 399,
+            "out": 67
+          },
+          "cost": 0.00020025,
+          "fails": [],
+          "timeouts": 0,
+          "error": null
+        },
+        {
+          "id": "02-range-urgent",
+          "text": "Submit the tax report on Friday from 5 pm to 6 pm, urgent",
+          "expected": {
+            "keywords": [
+              "tax"
+            ],
+            "priority": "high",
+            "start": "2026-12-25T17:00",
+            "end": "2026-12-25T18:00"
+          },
+          "value": {
+            "title": "Submit tax report",
+            "start": "2026-12-25T17:00",
+            "end": "2026-12-25T18:00",
+            "priority": "high"
+          },
+          "success": true,
+          "validFirst": true,
+          "validFinal": true,
+          "retried": false,
+          "latencyMs": 3227.4000000059605,
+          "ttftMs": 3034,
+          "usage": {
+            "in": 407,
+            "out": 67
+          },
+          "cost": 0.00020225,
+          "fails": [],
+          "timeouts": 0,
+          "error": null
+        },
+        {
+          "id": "03-today",
+          "text": "Buy groceries today at 6pm",
+          "expected": {
+            "keywords": [
+              "groceries"
+            ],
+            "priority": "medium",
+            "start": "2026-12-21T18:00",
+            "end": "2026-12-21T19:00"
+          },
+          "value": {
+            "title": "Buy groceries",
+            "start": "2026-12-21T18:00",
+            "end": "2026-12-21T19:00",
+            "priority": "medium"
+          },
+          "success": true,
+          "validFirst": true,
+          "validFinal": true,
+          "retried": false,
+          "latencyMs": 17893.89999999106,
+          "ttftMs": 17854.79999999702,
+          "usage": {
+            "in": 398,
+            "out": 66
+          },
+          "cost": 0.0001985,
+          "fails": [],
+          "timeouts": 0,
+          "error": null
+        },
+        {
+          "id": "04-short-range",
+          "text": "Team standup tomorrow 9:30 to 9:45",
+          "expected": {
+            "keywords": [
+              "standup"
+            ],
+            "priority": "medium",
+            "start": "2026-12-22T09:30",
+            "end": "2026-12-22T09:45"
+          },
+          "value": {
+            "title": "Team standup",
+            "start": "2026-12-22T09:30",
+            "end": "2026-12-22T09:45",
+            "priority": "medium"
+          },
+          "success": true,
+          "validFirst": true,
+          "validFinal": true,
+          "retried": false,
+          "latencyMs": 29114.79999999702,
+          "ttftMs": 28966.89999999106,
+          "usage": {
+            "in": 406,
+            "out": 67
+          },
+          "cost": 0.000202,
+          "fails": [],
+          "timeouts": 0,
+          "error": null
+        },
+        {
+          "id": "05-part-of-day-low",
+          "text": "Whenever possible, clean the garage on Saturday morning",
+          "expected": {
+            "keywords": [
+              "garage"
+            ],
+            "priority": "low",
+            "start": "2026-12-26T09:00",
+            "end": "2026-12-26T10:00"
+          },
+          "value": {
+            "title": "Clean the garage",
+            "start": "2026-12-26T09:00",
+            "end": "2026-12-26T10:00",
+            "priority": "low"
+          },
+          "success": true,
+          "validFirst": true,
+          "validFinal": true,
+          "retried": false,
+          "latencyMs": 1855.5999999940395,
+          "ttftMs": 1814,
+          "usage": {
+            "in": 400,
+            "out": 67
+          },
+          "cost": 0.0002005,
+          "fails": [],
+          "timeouts": 0,
+          "error": null
+        },
+        {
+          "id": "06-duration-asap",
+          "text": "ASAP: fix the production bug today for 2 hours starting 11am",
+          "expected": {
+            "keywords": [
+              "bug"
+            ],
+            "priority": "high",
+            "start": "2026-12-21T11:00",
+            "end": "2026-12-21T13:00"
+          },
+          "value": {
+            "title": "Fix the production bug",
+            "start": "2026-12-21T11:00",
+            "end": "2026-12-21T13:00",
+            "priority": "high"
+          },
+          "success": true,
+          "validFirst": true,
+          "validFinal": true,
+          "retried": false,
+          "latencyMs": 1174.9000000059605,
+          "ttftMs": 997.5999999940395,
+          "usage": {
+            "in": 408,
+            "out": 68
+          },
+          "cost": 0.000204,
+          "fails": [],
+          "timeouts": 1,
+          "error": null
+        },
+        {
+          "id": "07-no-time",
+          "text": "Read a book",
+          "expected": {
+            "keywords": [
+              "book"
+            ],
+            "priority": "medium",
+            "start": "2026-12-21T11:00",
+            "end": "2026-12-21T12:00"
+          },
+          "value": {
+            "title": "Read a book",
+            "start": "2026-12-21T11:00",
+            "end": "2026-12-21T12:00",
+            "priority": "medium"
+          },
+          "success": true,
+          "validFirst": true,
+          "validFinal": true,
+          "retried": false,
+          "latencyMs": 4096.899999991059,
+          "ttftMs": 3945.199999988079,
+          "usage": {
+            "in": 394,
+            "out": 67
+          },
+          "cost": 0.000199,
+          "fails": [],
+          "timeouts": 0,
+          "error": null
+        },
+        {
+          "id": "08-next-weekday-duration",
+          "text": "Meeting with Priya next Monday at 11am for 90 minutes",
+          "expected": {
+            "keywords": [
+              "priya"
+            ],
+            "priority": "medium",
+            "start": "2026-12-28T11:00",
+            "end": "2026-12-28T12:30"
+          },
+          "value": {
+            "title": "Meeting with Priya",
+            "start": "2026-12-28T11:00",
+            "end": "2026-12-28T12:30",
+            "priority": "medium"
+          },
+          "success": true,
+          "validFirst": true,
+          "validFinal": true,
+          "retried": false,
+          "latencyMs": 7180.800000011921,
+          "ttftMs": 7041.20000000298,
+          "usage": {
+            "in": 406,
+            "out": 67
+          },
+          "cost": 0.000202,
+          "fails": [],
+          "timeouts": 0,
+          "error": null
+        },
+        {
+          "id": "09-date-no-time",
+          "text": "Pay the electricity bill on 30 December, important",
+          "expected": {
+            "keywords": [
+              "electricity"
+            ],
+            "priority": "high",
+            "start": "2026-12-30T09:00",
+            "end": "2026-12-30T10:00"
+          },
+          "value": {
+            "title": "Pay the electricity bill",
+            "start": "2026-12-30T09:00",
+            "end": "2026-12-30T10:00",
+            "priority": "high"
+          },
+          "success": true,
+          "validFirst": true,
+          "validFinal": true,
+          "retried": false,
+          "latencyMs": 2424,
+          "ttftMs": 2209.9000000059605,
+          "usage": {
+            "in": 402,
+            "out": 68
+          },
+          "cost": 0.0002025,
+          "fails": [],
+          "timeouts": 0,
+          "error": null
+        },
+        {
+          "id": "10-evening",
+          "text": "Gym at 7 in the evening tomorrow",
+          "expected": {
+            "keywords": [
+              "gym"
+            ],
+            "priority": "medium",
+            "start": "2026-12-22T19:00",
+            "end": "2026-12-22T20:00"
+          },
+          "value": {
+            "title": "Gym",
+            "start": "2026-12-22T19:00",
+            "end": "2026-12-22T20:00",
+            "priority": "medium"
+          },
+          "success": true,
+          "validFirst": true,
+          "validFinal": true,
+          "retried": false,
+          "latencyMs": 1043.5,
+          "ttftMs": 963.9000000059605,
+          "usage": {
+            "in": 399,
+            "out": 65
+          },
+          "cost": 0.00019725,
+          "fails": [],
+          "timeouts": 0,
+          "error": null
+        },
+        {
+          "id": "11-weekday-afternoon",
+          "text": "Prepare board review slides on Thursday afternoon, high priority",
+          "expected": {
+            "keywords": [
+              "slides"
+            ],
+            "priority": "high",
+            "start": "2026-12-24T14:00",
+            "end": "2026-12-24T15:00"
+          },
+          "value": {
+            "title": "Prepare board review slides",
+            "start": "2026-12-24T14:00",
+            "end": "2026-12-24T15:00",
+            "priority": "high"
+          },
+          "success": true,
+          "validFirst": true,
+          "validFinal": true,
+          "retried": false,
+          "latencyMs": 1776.2999999970198,
+          "ttftMs": 1585.5,
+          "usage": {
+            "in": 401,
+            "out": 68
+          },
+          "cost": 0.00020225,
+          "fails": [],
+          "timeouts": 0,
+          "error": null
+        },
+        {
+          "id": "12-day-after-tomorrow",
+          "text": "Lunch with mom the day after tomorrow at 1pm, not important",
+          "expected": {
+            "keywords": [
+              "lunch"
+            ],
+            "priority": "low",
+            "start": "2026-12-23T13:00",
+            "end": "2026-12-23T14:00"
+          },
+          "value": {
+            "title": "Lunch with mom",
+            "start": "2026-12-23T13:00",
+            "end": "2026-12-23T14:00",
+            "priority": "low"
+          },
+          "success": true,
+          "validFirst": true,
+          "validFinal": true,
+          "retried": false,
+          "latencyMs": 2174.2000000029802,
+          "ttftMs": 2011,
+          "usage": {
+            "in": 405,
+            "out": 67
+          },
+          "cost": 0.00020175,
+          "fails": [],
+          "timeouts": 0,
+          "error": null
+        },
+        {
+          "id": "13-crosses-midnight",
+          "text": "Night shift handover today from 11pm to 1am",
+          "expected": {
+            "keywords": [
+              "handover"
+            ],
+            "priority": "medium",
+            "start": "2026-12-21T23:00",
+            "end": "2026-12-22T01:00"
+          },
+          "value": {
+            "title": "Night shift handover",
+            "start": "2026-12-21T23:00",
+            "end": "2026-12-22T01:00",
+            "priority": "medium"
+          },
+          "success": true,
+          "validFirst": true,
+          "validFinal": true,
+          "retried": false,
+          "latencyMs": 1972.2000000029802,
+          "ttftMs": 1839.7999999970198,
+          "usage": {
+            "in": 404,
+            "out": 67
+          },
+          "cost": 0.0002015,
+          "fails": [],
+          "timeouts": 0,
+          "error": null
+        },
+        {
+          "id": "14-explicit-iso",
+          "text": "Water the plants on 2026-12-27 at 08:15",
+          "expected": {
+            "keywords": [
+              "plants"
+            ],
+            "priority": "medium",
+            "start": "2026-12-27T08:15",
+            "end": "2026-12-27T09:15"
+          },
+          "value": {
+            "title": "Water the plants",
+            "start": "2026-12-27T08:15",
+            "end": "2026-12-27T09:15",
+            "priority": "medium"
+          },
+          "success": true,
+          "validFirst": true,
+          "validFinal": true,
+          "retried": false,
+          "latencyMs": 2401.8999999910593,
+          "ttftMs": 2304.0999999940395,
+          "usage": {
+            "in": 413,
+            "out": 67
+          },
+          "cost": 0.00020375,
+          "fails": [],
+          "timeouts": 0,
+          "error": null
+        },
+        {
+          "id": "15-relative-minutes",
+          "text": "Call mom in 30 minutes",
+          "expected": {
+            "keywords": [
+              "mom"
+            ],
+            "priority": "medium",
+            "start": "2026-12-21T10:50",
+            "end": "2026-12-21T11:50"
+          },
+          "value": {
+            "title": "Call mom",
+            "start": "2026-12-21T10:50",
+            "end": "2026-12-21T11:50",
+            "priority": "medium"
+          },
+          "success": true,
+          "validFirst": true,
+          "validFinal": true,
+          "retried": false,
+          "latencyMs": 2317.7999999970198,
+          "ttftMs": 2083.4000000059605,
+          "usage": {
+            "in": 398,
+            "out": 66
+          },
+          "cost": 0.0001985,
+          "fails": [],
+          "timeouts": 1,
+          "error": null
+        }
+      ],
+      "summary": {
+        "n": 15,
+        "success": 15,
+        "validFirst": 15,
+        "validFinal": 15,
+        "retried": 0,
+        "errors": 0,
+        "medianLatencyMs": 2317.7999999970198,
+        "medianTtftMs": 2177.5999999940395,
+        "tokensIn": 6040,
+        "tokensOut": 1004,
+        "costPer100": 0.020106666666666665
+      }
+    }
+  ]
+}
