@@ -8,6 +8,7 @@
     'Show my pending tasks and tell me which one is most urgent.'
   ];
   let controller = null;
+  let lastRun = null;
   let chat = null; // the card for the LLM call currently streaming
 
   function card(kind, title, body) {
@@ -40,6 +41,7 @@
 
   async function run(goal) {
     $('chain').replaceChildren();
+    $('saveLog').hidden = true; lastRun = null;
     const ai = await AIConfig.getAI();
     if (!AIConfig.hasKey(ai)) { status('Add an API key (or choose "Local proxy") in AI settings in the side panel first.', 'err'); return; }
     const cfg = AIConfig.toCfg(ai, ai.provider, ai.model, false);
@@ -56,6 +58,8 @@
         tools, signal: controller.signal, onEvent, mode: ({ auto: ai.provider === 'gemini' ? 'native' : 'json', native: 'native', json: 'json' })[$('mode').value],
         tz: Intl.DateTimeFormat().resolvedOptions().timeZone, now: new Date()
       });
+      lastRun = { goal, provider: ai.provider, model: ai.model, mode: $('mode').value, when: new Date().toString(), result: r };
+      $('saveLog').hidden = false;
       const secs = ((performance.now() - t0) / 1000).toFixed(1);
       status(r.ok ? `Done in ${secs} s: ${r.llmCalls} model calls, ${r.steps} tool calls, ${r.usage.in + r.usage.out} tokens.` : (r.error || (r.trace[r.trace.length - 1] || {}).reason || 'Stopped.'), r.ok ? 'ok' : 'err');
     } catch (e) {
@@ -67,7 +71,17 @@
 
   $('agentForm').addEventListener('submit', (ev) => { ev.preventDefault(); const g = $('goal').value.trim(); if (g) run(g); else status('Type a request first.', 'err'); });
   $('stop').addEventListener('click', () => controller && controller.abort());
-  $('clear').addEventListener('click', () => { $('chain').replaceChildren(); status(''); });
+  $('clear').addEventListener('click', () => { $('chain').replaceChildren(); status(''); $('saveLog').hidden = true; });
+  $('saveLog').addEventListener('click', () => {
+    if (!lastRun) return;
+    const md = Agent.toMarkdown(lastRun);
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([md], { type: 'text/markdown' }));
+    a.download = 'agent-log-' + new Date().toISOString().slice(0, 16).replace(/[:T]/g, '-') + '.md';
+    document.body.append(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+    status('Log downloaded. Put it in the logs folder of the project.', 'ok');
+  });
 
   for (const ex of EXAMPLES) {
     const b = document.createElement('button'); b.type = 'button'; b.className = 'chip'; b.textContent = ex.length > 60 ? ex.slice(0, 57) + '...' : ex; b.title = ex;

@@ -8,7 +8,24 @@ streams back a JSON object, the extension validates it against a schema (retryin
 needed) and fills the task form for you to confirm.
 
 > Demo video: https://www.youtube.com/watch?v=iw9MZbVKTHw
+>
+> LLM logs (full conversations, tool calls and results): \[docs/LLM-LOGS.md](docs/LLM-LOGS.md)
+>
 > Agent test runs: \[docs/AGENT-RESULTS.md](docs/AGENT-RESULTS.md)
+
+## Which tools the agent used in each example
+
+The agent has five tools: `calculator`, `get\_weather`, `list\_tasks`, `find\_free\_slot` and `add\_task`.
+These examples were run with gemini-3.5-flash-lite on 26 Dec 2026.
+
+|#|Example request|Tools the agent used, in order|Full log|
+|-|-|-|-|
+|1|What is the weather in Mumbai tomorrow? Should I plan an outdoor task?|`get\_weather`|[log](docs/logs/01-weather.md)|
+|2|Calculate the sum of the exponential values of the first 6 Fibonacci numbers.|`calculator`|[log](docs/logs/02-calculator.md)|
+|3|What is 10 divided by 0, and then what is 10 divided by 4?|`calculator`, then `calculator`, then `calculator`|[log](docs/logs/03-error-recovery.md)|
+|4|Do I have 90 free minutes tomorrow? If so, add "Team meeting" at the first free slot (high priority) and tell me the weather in Mumbai.|`find\_free\_slot`, then `get\_weather`, then `add\_task`|[log](docs/logs/04-multi-step.md)|
+|5|what is the whether in gurugram next week|`get\_weather`|[log](docs/logs/05-weather-next-week.md)|
+|6|Show my pending tasks and tell me which one is most urgent.|`list\_tasks`|[log](docs/logs/06-task-list.md)|
 
 ## Install
 
@@ -51,7 +68,7 @@ plain English ──► model (streaming) ──► parse JSON ──► JSON-sc
   { "title": "string, 1-120 chars", "start": "YYYY-MM-DDTHH:mm", "end": "YYYY-MM-DDTHH:mm", "priority": "high | medium | low" }
   ```
 
-  all four required, no extra keys. The API is asked to enforce it (`responseJsonSchema` for Gemini, `format` for Ollama), and **every reply is validated again locally** because nothing the model returns is trusted.
+all four required, no extra keys. The API is asked to enforce it (`responseJsonSchema` for Gemini, `format` for Ollama), and **every reply is validated again locally** because nothing the model returns is trusted.
 
 * **Validation** - own small validator (no `eval`, so it works under Manifest V3): type, enum, required, extra keys, length, pattern; then rules a schema cannot express (real calendar date, `end` later than `start`).
 * **Retry once** - if a reply is not valid JSON, fails the schema, or fails the sanity check, the extension sends the model its own reply plus a list of the errors and asks for a corrected JSON object. If the second reply is also invalid the user sees the errors and the form is left untouched.

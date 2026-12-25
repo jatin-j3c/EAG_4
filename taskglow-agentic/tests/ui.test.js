@@ -224,6 +224,10 @@ const check = (name, ok, extra) => { if (!ok) failures++; console.log(`${ok ? 'P
     check('native: history grows 1,3,5,7', reqs.map((r) => r.body.contents.length).join() === '1,3,5,7', reqs.map((r) => r.body.contents.length).join());
     const tasks = await page.evaluate(() => window.__store.tasks);
     check('native: add_task wrote the meeting', tasks.length === 2 && tasks[1].title === 'Team meeting');
+    const [dl] = await Promise.all([page.waitForEvent('download'), page.click('#saveLog')]);
+    const logPath = await dl.path();
+    const log = fs.readFileSync(logPath, 'utf8');
+    check('native: Download log saves a .md with calls, ids, results and the final answer', /^agent-log-.*\.md$/.test(dl.suggestedFilename()) && log.includes('fc-1') && log.includes('Tool error') && log.includes('3162.28') && log.includes('### Final answer'), dl.suggestedFilename());
     check('native: no page errors', errors.length === 0, errors.join('|'));
     await ctx.close();
   }

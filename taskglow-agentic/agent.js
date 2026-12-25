@@ -276,7 +276,28 @@
     }
   }
 
-  const Agent = { runAgent, systemPrompt, nativeSystem, geminiSchema, firstMessage, parseStep, MAX_STEPS };
+  /* Markdown log of one run: request, every step in order, and the full history sent on the last model call. */
+  function toMarkdown(info) {
+    const r = info.result, out = [];
+    const fence = (v, lang) => '```' + (lang || '') + '\n' + (typeof v === 'string' ? v : JSON.stringify(v, null, 2)) + '\n```';
+    out.push(`# Agent run log`, '', `- Time: ${info.when || ''}`, `- Model: ${info.provider || ''} / ${info.model || ''}`, `- Tool calling: ${info.mode || ''}`,
+      `- Model calls: ${r.llmCalls}, tool calls: ${r.steps}, tokens: ${r.usage.in + r.usage.out}`, `- Outcome: ${r.ok ? 'answered' : 'stopped (' + (r.reason || 'unknown') + ')'}`, '',
+      '## Request', '', fence(info.goal), '', '## Reasoning chain', '');
+    for (const e of r.trace) {
+      if (e.type === 'llm_call') out.push(`### Step ${e.step}: model call (sends all ${e.messages} message${e.messages === 1 ? '' : 's'} so far)`, '');
+      else if (e.type === 'thought') out.push('**Thought:** ' + e.text, '');
+      else if (e.type === 'tool_call') out.push(`**Tool call** \`${e.tool}\` (id ${e.id})`, '', fence(e.args, 'json'), '');
+      else if (e.type === 'tool_result') out.push(`**Tool result** from \`${e.tool}\` (id ${e.id})`, '', fence(e.result, 'json'), '');
+      else if (e.type === 'tool_error') out.push(`**Tool error** from \`${e.tool}\` (sent back to the model)`, '', fence(e.message), '');
+      else if (e.type === 'invalid') out.push('**Invalid model reply** (sent back to the model)', '', fence(e.errors.join('\n')), '');
+      else if (e.type === 'final') out.push('### Final answer', '', e.text, '');
+      else if (e.type === 'note' || e.type === 'stopped' || e.type === 'error') out.push(`**${e.type}:** ${e.message || e.reason}`, '');
+    }
+    out.push('## Full history sent on the last model call', '', fence(r.messages, 'json'), '');
+    return out.join('\n');
+  }
+
+  const Agent = { toMarkdown, runAgent, systemPrompt, nativeSystem, geminiSchema, firstMessage, parseStep, MAX_STEPS };
   if (typeof module !== 'undefined' && module.exports) module.exports = Agent;
   else root.Agent = Agent;
 })(typeof self !== 'undefined' ? self : globalThis);

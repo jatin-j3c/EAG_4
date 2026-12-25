@@ -186,3 +186,19 @@ test('native: max steps and empty reply', async () => {
   const r2 = await runAgent({ provider: 'gemini' }, 'q', { tools: makeTools(env()), mode: 'native', callNative: empty.callNative, now: NOW });
   assert.ok(r2.ok); assert.ok(r2.trace.some((x) => x.type === 'invalid'));
 });
+
+test('toMarkdown writes request, ordered steps, tool calls/results/errors and the full history', async () => {
+  const { toMarkdown } = require('../agent.js');
+  const s = script([
+    { thought: 'maths', tool: 'calculator', args: { expression: '1/0' } },
+    { thought: 'retry', tool: 'calculator', args: { expression: '10/4' } },
+    { final: 'ok 2.5' }
+  ]);
+  const r = await runAgent({ provider: 'gemini', model: 'm' }, 'divide', { tools: makeTools(env()), callLLM: s.callLLM, now: NOW });
+  const md = toMarkdown({ goal: 'divide', provider: 'gemini', model: 'm', mode: 'json', when: 'now', result: r });
+  assert.match(md, /## Request[\s\S]*divide/);
+  assert.ok(md.indexOf('Tool error') < md.indexOf('Tool result'));
+  assert.match(md, /Division by zero/); assert.match(md, /### Final answer\n\nok 2.5/);
+  assert.match(md, /sends all 5 messages so far/); assert.match(md, /Full history sent on the last model call/);
+  assert.ok(!/api[-_ ]?key/i.test(md));
+});

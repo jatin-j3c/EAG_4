@@ -1,54 +1,35 @@
-# Taskglow Agentic: results from real runs
+# Benchmark results
 
-Run on 25 Dec 2026 with MODEL\_NAME. Each request was run once.
-Time, model calls, tool calls and tokens are the numbers shown by the agent page after each run.
+**Status: not run yet.** Run the benchmark with your own API key and paste the table below. The numbers depend on
+your key, your region and the current model versions, so they cannot be pre-filled.
 
-## Summary
+## How to produce the table
 
-|#|Request|Tools used|Model calls|Tool calls|Time|Tokens|Result|
-|-|-|-|-|-|-|-|-|
-|1|What is the weather in Mumbai tomorrow? Should I plan an outdoor task?|`get\_weather`|2|1|5.8 s|2629|Correct: the answer matches the tool's data|
-|2|Calculate the sum of the exponential values of the first 6 Fibonacci numbers.|`calculator`|2|1|5.9 s|2713|Correct: 3162.28, checked separately|
-|3|What is 10 divided by 0, and then what is 10 divided by 4?|`calculator` (twice)|2|2|1.7 s|2605|Correct: explained the error and answered 2.5|
-|4|Do I have 90 free minutes tomorrow? If so, add "Team meeting" at the first free slot (high priority) and tell me the weather in Mumbai.|`find\_free\_slot`<br />`add\_task`<br />`get\\\_weather`|3|3|5.5 s|4716|Correct: added the task at 15:30 to 17:00 and gave the weather|
-|5|what is the whether in gurugram next week|`get\\\_weather`|2|1|4.2 s|2742|Finished; Failed: gave no forecast|
-|6|Show my pending tasks and tell me which one is most urgent.|`list\_tasks`|2|1|3.0 s|3171|Correct: listed 6 tasks and picked the earliest high-priority one|
+1. Load the extension, open **AI quick add -> AI settings**, add your Gemini API key.
+2. Click **Benchmark**. Keep the defaults (Model A `gemini-3.5-flash-lite`, Model B `gemini-3.5-flash`, schema enforced, retry once) or pick two other models, e.g. one Gemini and one Ollama model.
+3. Press **Run benchmark** and wait for it to finish (about 15 cases x 2 models, with a pause between requests for the free-tier rate limit).
+4. Press **Copy markdown table**, replace the placeholder below with it, and commit. Also keep `results.json` / `cases.csv` (download buttons) if you want the per-case detail.
 
-* All 6 runs finished. The 3 answers that were checked (runs 1 to 3) were correct.
-* Average time was 4.4 s per request, from 1.7 s to 5.9 s.
-* Average use was 3096 tokens per request. The request with the most steps (run 4) used the most, 4716.
+## Results
 
-## Run 1: using live data
+<!-- Replace this block with the copied table. -->
 
-1. The model chose `get\_weather` with city "Mumbai" and date 2026-12-26, which it worked out from "tomorrow".
-2. The tool returned a maximum of 28°C, a minimum of 22.2°C and a 0% chance of rain.
-3. The model used that result to answer that it is a good day for an outdoor task.
+| Model | Success | Valid JSON (1st try) | Valid JSON (after retry) | Median latency | Median time to first token | Est. cost / 100 requests |
+|---|---|---|---|---|---|---|
+| _model A_ | _run the benchmark_ | | | | | |
+| _model B_ | _run the benchmark_ | | | | | |
 
-!\[Run 1: weather request](agent-run.png)
+Run on: _date_ - cases: 15 - schema enforced by API: _yes/no_ - retry once: _yes/no_
 
-## Run 2: exact calculation
+## Definitions
 
-The model did not do the sum itself. It sent this expression to the `calculator` tool:
+* **Success** - schema-valid reply whose title keyword, priority, start and end all equal the expected answer in `benchmark/tasks.json`.
+* **Valid JSON (1st try / after retry)** - reply parses as JSON and passes the schema and sanity checks before / after the single retry.
+* **Latency** - total wall time per request including a retry; rate-limit waiting is excluded.
+* **Cost** - input and output tokens (including Gemini "thinking" tokens) x the paid-tier price in `llm.js` `PRICES`. Free-tier use costs $0; Ollama is local and costs $0.
 
-```
-exp(fib(1)) + exp(fib(2)) + exp(fib(3)) + exp(fib(4)) + exp(fib(5)) + exp(fib(6))
-```
+## Reading the result (fill in after the run)
 
-The tool returned 3162.2823028233415. This counts the first 6 Fibonacci numbers as 1, 1, 2, 3, 5, 8.
-
-!\[Run 2: calculator request](run-calculator.png)
-
-## Run 3: recovering from an error
-
-1. The model made two `calculator` calls in one turn: `10 / 0` and `10 / 4`.
-2. The first returned the error "Division by zero". The agent sent it back to the model instead of stopping.
-3. The second returned 2.5.
-4. The final answer explained that dividing by zero is undefined and still gave 2.5.
-
-!\[Run 3: error handling](run-error.png)
-
-## Limitations
-
-* Each request was run only once, so the times are examples, not averages for that request.
-* In run 2 the final answer showed raw formatting marks such as `\*\*` and `$\\text{fib}$`, because the page displays plain text.
-
+* Which model was more accurate, and which cases did it miss? (see `cases.csv`)
+* Did the schema-enforced mode change the valid-JSON rate? Try a second run with "Enforce the JSON schema in the API" turned off.
+* Was the cheaper / faster model good enough?
