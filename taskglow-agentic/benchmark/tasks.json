@@ -1,0 +1,22 @@
+{
+  "name": "Taskglow baseline task set",
+  "description": "15 plain-English requests. Every case is run with the same fixed 'current time' so the expected answers are exact and repeatable. A case is a success only if the reply is schema-valid AND priority, start, end and title keywords all match.",
+  "now": "2026-12-21T10:20",
+  "cases": [
+    { "id": "01-simple-tomorrow", "text": "Call the dentist tomorrow at 3pm", "expect": { "keywords": ["dentist"], "priority": "medium", "start": "2026-12-22T15:00", "end": "2026-12-22T16:00" } },
+    { "id": "02-range-urgent", "text": "Submit the tax report on Friday from 5 pm to 6 pm, urgent", "expect": { "keywords": ["tax"], "priority": "high", "start": "2026-12-25T17:00", "end": "2026-12-25T18:00" } },
+    { "id": "03-today", "text": "Buy groceries today at 6pm", "expect": { "keywords": ["groceries"], "priority": "medium", "start": "2026-12-21T18:00", "end": "2026-12-21T19:00" } },
+    { "id": "04-short-range", "text": "Team standup tomorrow 9:30 to 9:45", "expect": { "keywords": ["standup"], "priority": "medium", "start": "2026-12-22T09:30", "end": "2026-12-22T09:45" } },
+    { "id": "05-part-of-day-low", "text": "Whenever possible, clean the garage on Saturday morning", "expect": { "keywords": ["garage"], "priority": "low", "start": "2026-12-26T09:00", "end": "2026-12-26T10:00" } },
+    { "id": "06-duration-asap", "text": "ASAP: fix the production bug today for 2 hours starting 11am", "expect": { "keywords": ["bug"], "priority": "high", "start": "2026-12-21T11:00", "end": "2026-12-21T13:00" } },
+    { "id": "07-no-time", "text": "Read a book", "expect": { "keywords": ["book"], "priority": "medium", "start": "2026-12-21T11:00", "end": "2026-12-21T12:00" } },
+    { "id": "08-next-weekday-duration", "text": "Meeting with Priya next Monday at 11am for 90 minutes", "expect": { "keywords": ["priya"], "priority": "medium", "start": "2026-12-28T11:00", "end": "2026-12-28T12:30" } },
+    { "id": "09-date-no-time", "text": "Pay the electricity bill on 30 December, important", "expect": { "keywords": ["electricity"], "priority": "high", "start": "2026-12-30T09:00", "end": "2026-12-30T10:00" } },
+    { "id": "10-evening", "text": "Gym at 7 in the evening tomorrow", "expect": { "keywords": ["gym"], "priority": "medium", "start": "2026-12-22T19:00", "end": "2026-12-22T20:00" } },
+    { "id": "11-weekday-afternoon", "text": "Prepare board review slides on Thursday afternoon, high priority", "expect": { "keywords": ["slides"], "priority": "high", "start": "2026-12-24T14:00", "end": "2026-12-24T15:00" } },
+    { "id": "12-day-after-tomorrow", "text": "Lunch with mom the day after tomorrow at 1pm, not important", "expect": { "keywords": ["lunch"], "priority": "low", "start": "2026-12-23T13:00", "end": "2026-12-23T14:00" } },
+    { "id": "13-crosses-midnight", "text": "Night shift handover today from 11pm to 1am", "expect": { "keywords": ["handover"], "priority": "medium", "start": "2026-12-21T23:00", "end": "2026-12-22T01:00" } },
+    { "id": "14-explicit-iso", "text": "Water the plants on 2026-12-27 at 08:15", "expect": { "keywords": ["plants"], "priority": "medium", "start": "2026-12-27T08:15", "end": "2026-12-27T09:15" } },
+    { "id": "15-relative-minutes", "text": "Call mom in 30 minutes", "expect": { "keywords": ["mom"], "priority": "medium", "start": "2026-12-21T10:50", "end": "2026-12-21T11:50" } }
+  ]
+}

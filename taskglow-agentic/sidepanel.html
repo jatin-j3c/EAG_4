@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Taskglow Agentic</title>
+  <link rel="stylesheet" href="ui.css">
+</head>
+<body data-mode="panel">
+  <header>
+    <h1>Taskglow</h1>
+    <button id="openTab" type="button" title="Open the full task manager in a tab">Open in tab</button>
+  </header>
+  <p id="summary" class="muted"></p>
+
+  <section id="aiBox">
+    <h2>AI quick add</h2>
+    <textarea id="aiText" rows="2" placeholder='Describe it in plain English, e.g. "Call the dentist tomorrow at 3pm, urgent"'></textarea>
+    <div class="row">
+      <button id="aiGo" type="button" class="primary">Create with AI</button>
+      <button id="aiStop" type="button" hidden>Stop</button>
+      <button id="aiAgent" type="button" title="Open the agent: it plans and uses tools step by step">Agent</button>
+      <button id="aiBench" type="button" title="Compare two models on a baseline task set">Benchmark</button>
+    </div>
+    <pre id="aiStream" hidden></pre>
+    <p id="aiStatus" class="ai-status"></p>
+    <details id="aiSettings">
+      <summary>AI settings</summary>
+      <div class="ai-grid">
+        <label>Provider
+          <select id="aiProvider"><option value="gemini">Gemini (Google AI Studio)</option><option value="ollama">Ollama (local)</option></select>
+        </label>
+        <label>Model
+          <input id="aiModel" type="text" list="aiModels" autocomplete="off">
+          <datalist id="aiModels"></datalist>
+        </label>
+        <label class="only-gemini">Key source
+          <select id="aiKeySource">
+            <option value="stored">Paste key (stored in this browser)</option>
+            <option value="proxy">Local proxy (key stays in a file on your computer)</option>
+          </select>
+        </label>
+        <label class="only-gemini only-stored">Gemini API key (stored only in this browser)
+          <input id="aiKey" type="password" autocomplete="off" placeholder="AIza…">
+        </label>
+        <label class="only-gemini only-proxy">Proxy URL
+          <input id="aiProxyUrl" type="text" autocomplete="off">
+        </label>
+        <div class="row only-gemini only-proxy"><button id="aiProxyTest" type="button">Test proxy</button></div>
+        <p class="muted small only-gemini only-proxy">Start it with <code>node proxy/proxy.js</code>. It reads <code>GEMINI_API_KEY</code> from <code>%USERPROFILE%\.taskglow\.env</code>; this extension never sees the key. See proxy/README.md.</p>
+        <label class="only-ollama">Ollama URL
+          <input id="aiOllamaUrl" type="text" autocomplete="off">
+        </label>
+        <label class="only-gemini only-stored">API base URL (advanced, leave empty)
+          <input id="aiGeminiBase" type="text" autocomplete="off">
+        </label>
+        <label class="inline"><input id="aiNative" type="checkbox"> Ask the API to enforce the JSON schema</label>
+      </div>
+      <p class="muted small only-ollama">Ollama must allow this extension: start it with <code>OLLAMA_ORIGINS=chrome-extension://*</code></p>
+    </details>
+  </section>
+
+  <form id="taskForm">
+    <h2 id="formTitle">Add a task</h2>
+    <input id="title" type="text" placeholder="What needs to be done?" maxlength="120" required>
+    <div class="row when">
+      <label class="grow">Start date
+        <input id="startDate" type="date" required>
+      </label>
+      <label class="time">Start time
+        <input id="startTime" type="time" list="timeSlots" required>
+      </label>
+    </div>
+    <div class="row when">
+      <label class="grow">End date
+        <input id="endDate" type="date" required>
+      </label>
+      <label class="time">End time
+        <input id="endTime" type="time" list="timeSlots" required>
+      </label>
+    </div>
+    <div class="row">
+      <label>Priority
+        <select id="priority">
+          <option value="high">High</option>
+          <option value="medium" selected>Medium</option>
+          <option value="low">Low</option>
+        </select>
+      </label>
+      <button id="submitBtn" type="submit" class="primary">Add task</button>
+      <button id="cancelEdit" type="button" hidden>Cancel</button>
+    </div>
+    <p id="error" class="error" hidden></p>
+  </form>
+
+  <div class="list-head">
+    <h2>Tasks</h2>
+    <div class="filters">
+      <select id="filter" aria-label="Filter tasks">
+        <option value="pending">Pending</option>
+        <option value="done">Completed</option>
+        <option value="all">All</option>
+      </select>
+      <button id="clearDone" type="button" title="Delete all completed tasks">Clear completed</button>
+    </div>
+  </div>
+  <ul id="taskList"></ul>
+  <p id="empty" class="muted" hidden></p>
+
+  <h2>Settings</h2>
+  <div class="settings">
+    <label class="inline"><input id="notify" type="checkbox"> Notifications</label>
+    <label class="inline"><input id="enabled" type="checkbox"> Screen saver</label>
+    <label class="inline">Start after
+      <input id="idleMinutes" type="number" min="0.25" max="60" step="0.25"> min idle
+    </label>
+    <button id="preview" type="button">Preview now</button>
+  </div>
+
+  <script src="common.js"></script>
+  <script src="llm.js"></script>
+  <script src="ai-config.js"></script>
+  <script src="manager.js"></script>
+  <script src="ai-ui.js"></script>
+</body>
+</html>

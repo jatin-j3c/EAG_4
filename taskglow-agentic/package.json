@@ -1,0 +1,9 @@
+{
+  "name": "taskglow",
+  "version": "3.0.0",
+  "private": true,
+  "description": "Taskglow Chrome extension with AI quick add (Gemini / Ollama), streaming and schema-validated JSON",
+  "scripts": {
+    "test": "node --test tests/llm.test.js && node --test tests/proxy.test.js && node --test tests/agent.test.js && node tests/ui.test.js"
+  }
+}

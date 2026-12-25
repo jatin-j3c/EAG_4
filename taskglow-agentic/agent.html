@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Taskglow Agentic: agent</title>
+  <link rel="stylesheet" href="ui.css">
+</head>
+<body data-mode="tab" class="agent">
+  <header><h1>Taskglow Agentic</h1></header>
+  <p class="muted">Ask in plain English. The agent plans, calls its tools one at a time (maths, live weather, your tasks, free time, add a task) and you can watch every step. Model and key come from <b>AI settings</b> in the side panel.</p>
+
+  <form id="agentForm">
+    <textarea id="goal" rows="3" placeholder='e.g. "Do I have 90 free minutes tomorrow? If so add a Team meeting at the first free slot and tell me the weather in Mumbai."'></textarea>
+    <div class="agent-examples" id="examples"></div>
+    <div class="row bench-actions">
+      <button id="run" type="submit" class="primary">Run agent</button>
+      <button id="stop" type="button" hidden>Stop</button>
+      <button id="clear" type="button">Clear</button>
+      <label class="inline">Tool calling
+        <select id="mode">
+          <option value="auto">Auto (native for Gemini)</option>
+          <option value="native">Native function calling (Gemini)</option>
+          <option value="json">JSON text (any model)</option>
+        </select>
+      </label>
+    </div>
+  </form>
+  <p id="status" class="ai-status"></p>
+
+  <section id="chain" aria-live="polite"></section>
+
+  <details class="agent-tools">
+    <summary>The 5 tools the agent can use</summary>
+    <div id="toolList"></div>
+  </details>
+
+  <script src="common.js"></script>
+  <script src="llm.js"></script>
+  <script src="ai-config.js"></script>
+  <script src="tools.js"></script>
+  <script src="agent.js"></script>
+  <script src="agent-ui.js"></script>
+</body>
+</html>
